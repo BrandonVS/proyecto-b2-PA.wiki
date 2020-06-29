@@ -1,8 +1,8 @@
 
 <h1 div align="center">Big Data </h1>
 
-<h4 div align="center"><i>In god we trust, all others  must bring data</i></h4>
-<h5 div align= "right"><b>W. Edwards Deming</b></h5>
+<h4 align="center"><i>In god we trust, all others  must bring data. -<i/>W. Edwards Deming<h4/>
+
 <p align="justify">
 <br/>Big data es un termino que hace referencia a grandes conjuntos de datos a tal magnitud que los softwares de procesamiento habituales no poseen la suficiente capacidad para gestionarlo, por lo que es necesario emplear otros mecanismos para tratar la información como puede ser el empleo de fórmulas, técnicas de distribución, procesamiento conjunto, entre otros.
 <p/>
