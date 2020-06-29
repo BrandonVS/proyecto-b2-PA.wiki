@@ -6,7 +6,7 @@
 
 <div align="center">
 
-![](https://github.com/BrandonVS/proyecto-b2-PA/blob/master/ImagenesWiki/apache.jpg)
+![](https://github.com/BrandonVS/proyecto-b2-PA/blob/master/ImagenesWiki/apache.png)
 </div>
 <h3>Características:</h3>
 
