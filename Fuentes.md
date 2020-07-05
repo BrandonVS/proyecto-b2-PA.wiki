@@ -8,6 +8,8 @@
 <h3>Codigos de cantones</h3>
 <p>La forma en la que se relacionaron los cantones y su código se puede ver en el siguiente enlace:</p>
 
-
+[Códigos de cantones](http://www.seps.gob.ec/documents/20181/112730/manual-r01/3a4673d1-e555-4f7f-89cf-3e5ddf1d68cb)
 <h3>Ciudades mas caras</h3>
 <p>Para determinar cuales son las provincias más caras del Ecuador se utilizo el siguiente link</p>
+
+[Ciudades más caras del Ecuador](https://www.eluniverso.com/noticias/2020/01/07/nota/7679187/loja-ciudad-mas-cara-ecuador-inec-2019)
