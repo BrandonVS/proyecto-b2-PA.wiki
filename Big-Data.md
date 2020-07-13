@@ -22,9 +22,14 @@ Sin importar el enfoque que se dé a la Big data esta presenta un total de 7 mag
 <br/><br/>
 <b>Velocidad:</b> La ingeniería se basa en eficiencia, mientras más rápida sea el tratamiento de información, más útil es el algoritmo, este concepto es aplicable en la big data, puesto que la generación de información es constante y como respuesta a esto debemos almacenar y administrar la información a la misma velocidad. Una técnica que se aprecia mucho ahora, es el tratamiento de información en memoria en lugar de escribirse en disco.
 <br/><br/>
-<b>Variedad:</b> La información en la red no esta generada en un mismo tipo de dato, normalmente lo que transita son estructuras de datos, ya sean estas fáciles de gestionar, como lo podrían ser las bases de datos relacionales (entidades, tablas, relaciones) y archivos json; o por otro lado archivos no estructurados como audios, videos y publicaciones generadas en una app que necesitan del empleo de herramientas externas, para su correcto tratamiento. 
+<b>Variedad:</b> La información en la red no esta generada en un mismo tipo de dato, normalmente lo que transita son estructuras de datos, ya sean estas fáciles de gestionar, como lo podrían ser las bases de datos relacionales (entidades, tablas, relaciones) y archivos json; o por otro lado archivos no estructurados como audios, videos y publicaciones generadas en una app que necesitan del empleo de herramientas externas, para su correcto tratamiento. Cada tipo de dato afecta diferente dentro de la información implica una forma diferente de tratamiento y a su vez un diferente consumo de espacio a tal punto que se establece <i>Más variedad de datos, más errores generados al tratarlos</i>(Khan, 2014)
 </p>
-
+<br/><br/>
+Como se puede evidenciar las tres magnitudes se afectan directamente y de manera clara a tal punto de que si una se vuelve más compleja obliga al resto a generar respuestas para seguir manteniendo a la data servible. Pero existe un problema, estas magnitudes solo tratan a la data a nivel de flujo y almacenamiento, no revisan el estado de esta, ni tampoco se contempla la eliminación de información poco útil, es debido a esto, que las cuatro magnitudes restantes se centran en la evaluación de su información. 
+<br/><br/>
+<b>Veracidad:<b/> Esta magnitud evalúa que tan fiable puede ser la información obtenida, en el ámbito de la investigación científica, se consideraba que todos los datos eran veraces y limpios. Pero actualmente las áreas que más emplean este recurso son las empresas para la lectura del mercado y predicción de tendencias; y redes sociales, espacios virtuales en donde cualquier persona puede subir todo tiempo de información siempre y cuando cumpla con una serie de pautas. Dichas áreas la información tiene que ser evaluada hasta obtener solo información objetiva.
+<br/><br/>
+<b>Viabilidad<b/> Una vez limpiado la información se considera que tan necesario y posible es tratarla,
 
 
 
