@@ -23,7 +23,7 @@
 <h3>Catalyst</h3>
 <p>Catalyst es un framework utilizada por Spark SQL, principalmente, para optimizar consultas que realice el programador. Funciona de tal forma que cuando se ingresa la sentencia en SQL, Catalyst construye una numerosa cantidad de “planificaciones físicas” para la visualización y de todas estas elige a una, la que mejor se adapte al modelo que se debería construir con la sentencia, para finalmente presentar la consulta ingresada inicialmente de una manera ordenada y entendible. Este framework se basa en construcciones del lenguaje de programación Scala.
 
-Sus características más remarcables es que gracias a Catalyst se pueden aprovechar de mejor manera los recursos avanzados del lenguaje de programación con el que se trabaja y que les permite a programadores externos agregar nuevos tipos de datos y nuevas reglas a este framework de tal forma que las herramientas para optimizar las consultas se vuelven muy variadas.
+Sus características más remarcables es que gracias a Catalyst se pueden aprovechar de mejor manera los recursos avanzados del lenguaje de programación con el que se trabaja y que les permite a programadores externos agregar nuevos tipos de datos y nuevas reglas a este framework de tal forma que las herramientas para optimizar las consultas se vuelven muy variadas.</p>
 
 <div align="center">
 
