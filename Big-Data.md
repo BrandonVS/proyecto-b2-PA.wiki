@@ -9,7 +9,7 @@
 <br/>
 
 <div align="center">
-<img src="https://github.com/BrandonVS/proyecto-b2-PA/blob/master/ImagenesWiki/bigdata1.jpeg" width="650" height="375">
+<img src="https://github.com/BrandonVS/proyecto-b2-PA/blob/master/ImagenesWiki/bigdata1.jpeg" width="550" height="325">
 </div>
 
 <br/>
@@ -24,6 +24,11 @@ Sin importar el enfoque que se dé a la Big data esta presenta un total de 7 mag
 <br/><br/>
 <b>Variedad:</b> La información en la red no esta generada en un mismo tipo de dato, normalmente lo que transita son estructuras de datos, ya sean estas fáciles de gestionar, como lo podrían ser las bases de datos relacionales (entidades, tablas, relaciones) y archivos json; o por otro lado archivos no estructurados como audios, videos y publicaciones generadas en una app que necesitan del empleo de herramientas externas, para su correcto tratamiento. Cada tipo de dato afecta diferente dentro de la información implica una forma diferente de tratamiento y a su vez un diferente consumo de espacio a tal punto que se establece <i>Más variedad de datos, más errores generados al tratarlos</i>(Khan, 2014)
 <br/><br/>
+
+<div align="center">
+<img src="https://github.com/BrandonVS/proyecto-b2-PA/blob/master/ImagenesWiki/171025_10ExamplesofInfographicDesignThatProveLessIsMore-01.png" width="550" height="325">
+</div>
+
 Como se puede evidenciar las tres magnitudes se afectan directamente y de manera clara a tal punto de que si una se vuelve más compleja obliga al resto a generar respuestas para seguir manteniendo a la data servible. Pero existe un problema, estas magnitudes solo tratan a la data a nivel de flujo y almacenamiento, no revisan el estado de esta, ni tampoco se contempla la eliminación de información poco útil, es debido a esto, que las cuatro magnitudes restantes se centran en la evaluación de su información. 
 <br/><br/>
 <b>Veracidad:</b> Esta magnitud evalúa que tan fiable puede ser la información obtenida, en el ámbito de la investigación científica, se consideraba que todos los datos eran veraces y limpios. Pero actualmente las áreas que más emplean este recurso son las empresas para la lectura del mercado y predicción de tendencias; y redes sociales, espacios virtuales en donde cualquier persona puede subir todo tiempo de información siempre y cuando cumpla con una serie de pautas. Dichas áreas la información tiene que ser evaluada hasta obtener solo información objetiva.
@@ -39,3 +44,7 @@ Como se puede evidenciar las tres magnitudes se afectan directamente y de manera
 
 <b>Valor</b>Finalmente, la última magnitud a tratar es el valor o finalidad del análisis, ya que <b><i>¿Por qué fue necesario invertir tantos recursos y tiempo en analizar un cúmulo gigantesco de datos?</b></i>. El valor justifica la existencia del análisis de información ya sea proveyendo de información legible para la posterior toma de decisiones, identificación de patrones o conductas; y para la creación de proyecciones sobre a mediano/largo plazo
 </p>
+
+<div align="center">
+<img src="https://github.com/BrandonVS/proyecto-b2-PA/blob/master/ImagenesWiki/funnel.jpg" width="425" height="525">
+</div>
