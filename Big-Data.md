@@ -48,3 +48,14 @@ Como se puede evidenciar las tres magnitudes se afectan directamente y de manera
 <div align="center">
 <img src="https://github.com/BrandonVS/proyecto-b2-PA/blob/master/ImagenesWiki/funnel.jpg" width="425" height="525">
 </div>
+
+<h2> Big data y NoSql </h2>
+
+<div align="center">
+<img src="https://github.com/BrandonVS/proyecto-b2-PA/blob/master/ImagenesWiki/NoSQL.jpg" width="550" height="325">
+</div>
+<br/>
+<p align = "justify">
+Cuando la información a tratar es tan grande que esta ya no es medible en gigasbytes sino en terasbytes esta se podría considerar como Big Data. Hace unos diez años los sistemas gestores de información (SQL) no podían controlar tal cantidad de datos y menos adaptarse al sin fin de formatos que generaban, empresas y redes sociales. Debido a esto la rama NoSQL creció, esta era más flexible al las bases de datos relaciones debido que al emplear la estructura json podía generar una estructura base y receptar en ella datos con diferente tipo. Otro factor a tomar en cuenta es su tolerancia a los fallos ya que al generar un sistema ínter-conectado, se asegura que siempre exista un camino para llegar a la información. Finalmente la escalabilidad horizontal, permite emplear esto de bases en sistema remotos y cloud
+</p>
+
