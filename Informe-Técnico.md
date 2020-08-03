@@ -305,4 +305,135 @@ display(data
         .agg(sum("ingreso_laboral").alias("Ingreso nacional"))
         .withColumn("Porcentaje", col("Ingreso nacional")*100 /  sum("Ingreso nacional").over()).sort(desc("Porcentaje")))
 ```
-A pesar de que en la columna anterior se pudo comprobar que hay personas que ganan un sueldo a pesar de que la columna grupo_ocupacion estaba vacia, se decidio filtrar los datos con `.filter()` y eliminar todas las personas que no pertenecen a una categoria, esto, debido a que no se sabe con serteza si estos son desempleados y simplemente no se sienten parte de ninguna de las otras categorias. Despues de filtrar los datos, se los agrupo con `.groupBy()` segun el grupo_ocupacion, utilizando `agg.()`
+A pesar de que en la columna anterior se pudo comprobar que hay personas que ganan un sueldo a pesar de que la columna grupo_ocupacion estaba vacia, se decidio filtrar los datos con `.filter()` y eliminar todas las personas que no pertenecen a una categoria, esto, debido a que no se sabe con serteza si estos son desempleados y simplemente no se sienten parte de ninguna de las otras categorias. Despues de filtrar los datos, se los agrupo con `.groupBy()` segun el grupo_ocupacion, utilizando `agg.()` se suman todos los sueldos ya agrupados por categoria y con `.alias()` se le da un nuevo nombre. Por ultimo, con `.withColumn()` se crea una nueva columna con el promedio de sueldos, utilizando la sumatoria obtenida anteriormente, se la multiplica por 100 y se la divide para la sumatoria total. Se ordenan los datos con `.sort()` y se encierra la consulta con `display()`.
+
+## Numero de personas pertenecientes a un grupo u ocupacion por provincia
+En esta consulta de decidio sacar el numero de personas que se identifican en cada categoria de grupo_ocupacion, pero esta vez dividido en base a cada provincia.
+
+```scala
+display(dataD.groupBy("Provincias").pivot("grupo_ocupacion").count().orderBy("Provincias"))
+```
+Para esta consulta lo primero que se hizo fue agrupar los datos con `.groupBy()` por provincia, luego agruparlos una vez mas pero por grupo_ocupacion y esta vez se utiliza `.pivot()`, luego se los cuenta con `.count()`, se utiliza `.orderBy()` para ordenarlos y se encierra la consulta en `display()` para ver la cosulta en una grafica.
+
+## Promedio de Ingreso Laboral por provincia con outliers
+Despues de obtener la consulta anterior, se opto por esta vez, mostrar el promedio de sueldos por cada categoria en grupo_ocupacion, de la misma forma, repartidos por provincia.
+
+```scala
+display(dataD
+        .groupBy("Provincias")
+        .pivot("grupo_ocupacion")
+        .avg("ingreso_laboral")
+        .sort(asc("Provincias")))
+```
+Primero se utiliza `.groupBy()` para agrupar los datos por provincia, luego, se usa `.pivot()` para agrupar los datos una vez mas per esta vez en base a cada categoria en grupo_ocupacion, de la misma forma que en la consulta anterior, pero esta vez no se utiliza `.count()` sino se utiliza `.avg()` para en lugar de contar cada uno de los datos, obtener el promedio de los mismos, para finalmente ordenarlos con `.sort()` y presentarlos en una grafica con `display()`.
+
+### Metodos:
+* Avg: Con este metodo se puede facilmente obtener el promedio de los datos de una columna.
+* Asc: El metodo `asc()` sirve en conjunto de `.sort()` u `orderBy()` ya que este especifica que se quiere ordenar los datos ascendentemente.
+
+## Promedio de Ingreso Laboral por provincia sin outliers
+Esta consulta se podria decir que es igual a la anterior, pero, con la gran diferencia de que en esta consulta se utilizan los ingresos sin outliers, es decir, sin datos desorvitadamente grandes que modifiquen los datos.
+
+```scala
+display(ingresoLaboralSinOutliers
+        .groupBy("Provincias")
+        .pivot("grupo_ocupacion")
+        .avg("ingreso_laboral")
+        .sort(asc("Provincias")))
+```
+Esta consulta en si es igual que la anterior pero para presentar los datos sin outliers se utiliza la variable `ingresoLaboralSinOutliers` creada anteriormente, en lugar de `data`.
+
+## Dinero generado por provincia durante el periodo 2015-2019
+Como lo dice el titulo, en esta consulta se obtiene el sueldo todal de cada provincia a lo largo de los años. Para esta consulta se utilizo el codigo:
+
+```scala
+display(ingresoLaboralSinOutliers
+        .groupBy("Provincias")
+        .pivot("anio")
+        .sum("ingreso_laboral")
+        .sort(asc("Provincias")))
+```
+En primer lugar se debe recalcar que se utiliza `ingresoLaboralSinOutliers` debido a que se esta trabajando con esa columna principalmente, luego se utiliza `.groupBy()` para agrupar los datos por provincia, `.pivot()` para agruparlos por año, para sumar los datos esta vez se utiliza `.sum()` y finalmente se los ordena por provincia de forma ascendente con `.sort()` y `asc()`. Como en los anteriores se encierra la consulta en `display()`.
+
+### Metodos:
+* Sum: El metodo `.sum()` sirve para sumar todos los datos de una columna o conjunto de datos dado.
+
+## Personas que pueden cubrir el valor de la canasta básica Familiar por año
+En esta consulta se decidio obtener el numero de personas que tienen un sueldo mayor a la canasta basica Ecuatoriana a lo largo de los años, la canasta basica la obtuvimos de una pagina que puede ser encontrada en la pagina de Fuentes de esta wiki.
+
+Para el año 2015:
+```scala
+val CanastaBasica2015 = dataD.filter("anio =2015").withColumn("2015",expr("ingreso_laboral > 553.21"))
+```
+
+Para el año 2016:
+```scala
+val CanastaBasica2016 = dataD.filter("anio =2016").withColumn("2016",expr("ingreso_laboral > 675.93"))
+```
+
+Para el año 2017:
+```scala
+val CanastaBasica2017 = dataD.filter("anio =2017").withColumn("2017",expr("ingreso_laboral > 709.3"))
+```
+
+Para el año 2018:
+```scala
+val CanastaBasica2018 = dataD.filter("anio =2018").withColumn("2018",expr("ingreso_laboral > 628.27"))
+```
+
+Para el año 2019:
+```scala
+val CanastaBasica2019 = dataD.filter("anio =2019").withColumn("2019",expr("ingreso_laboral > 716.14"))
+```
+En primer lugar se utiliza `.filter()` para obtener todos los datos pertenecientes a tal año, luego se utiliza `.withCoumn()` para agregar una columna en la cual se va a almacenar un dato booleano debido a que se utiliza el metodo `expr()`, luego, se como este dato se almaceno en una variables, se utiliza `.gropuBy()` y `.count()` para agruparlos segun la columna con datos booleanos y contar cuantos datos existen del mismo. Final mente se utiliza display para mostrar los datos.
+
+### Metodos:
+* Expr: Este metodo devuelve un dato booleano, el cual es determinado por una condicion especificada.
+
+## Porcentaje de las personas que pueden solventar el precio de la canasta Báscia en las 3 ciudades más caras del Ecuador
+Esta consulta es parecida a la anterior pero, se filtran los datos por una provincia en especifico.
+
+Para Guayaquil:
+```scala
+val canastaBasicaGuayaquil2019 = data.filter("anio = 2019 and canton = 0901").withColumn("Guayaquil", expr("ingreso_laboral > 730.24"))
+```
+
+Para Cuenca:
+```scala
+val canastaBasicaCuenca2019 = data.filter("anio = 2019 and canton = 0101").withColumn("Cuenca", expr("ingreso_laboral > 736.44"))
+```
+
+Para Loja:
+```scala
+val canastaBasicaLoja2019 = data.filter("anio = 2019 and canton = 1101").withColumn("Loja", expr("ingreso_laboral > 747.77"))
+```
+Para esta consulta se cambia la condicion en `.filter()`, a parte de filtrarlos por año tambien se los filtra por su id, luego en `.withColumn()` se cambia el valor con el cual se los va a comparar por la canasta basica de cada provincia.
+
+## Porcentaje de las personas que recibin más del sueldo mínimo unificado
+Esta consulta es parecida a una de las anteriores, pero, en lugar de obtener el numero de personas que tienen un sueldo mayor a la canasta basica ecuatoriana, se obtiene el numero que supera el sueldo basico a lo largo de los años. El valor del sueldo basico se obtuvo del link en la pagina de Fuentes de la wiki de este proyecto.
+
+Para 2015:
+```scala
+val salarioBasico2015 = data.filter("anio = 2015").withColumn("2015",expr("ingreso_laboral > 354"))
+```
+
+Para 2016:
+```scala
+val salarioBasico2016 = data.filter("anio = 2016").withColumn("2016",expr("ingreso_laboral > 366"))
+```
+
+Para 2017:
+```scala
+val salarioBasico2017 = data.filter("anio = 2017").withColumn("2017",expr("ingreso_laboral > 375"))
+```
+
+Para 2018:
+```scala
+val salarioBasico2018 = data.filter("anio = 2018").withColumn("2018",expr("ingreso_laboral > 386"))
+```
+
+Para 2019:
+```scala
+val salarioBasico2019 = data.filter("anio = 2019").withColumn("2019",expr("ingreso_laboral > 394"))
+```
+Para esta consulta se puede utilizar el mismo codigo de la consulta en la cual se obtiene el numero de personas que superan la canasta basica, pero con la diferencia de que se cambia la condicion de `expr()`, cambiando el costo de la canasta basica por el sueldo basico respectivo de cada año.
