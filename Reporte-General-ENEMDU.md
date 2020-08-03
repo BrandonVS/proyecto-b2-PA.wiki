@@ -60,7 +60,7 @@ Los grupos de ocupación son ejercidos en diferente medida según la provincia, 
 Como se observa la provincia con el número más alto de personas en la mayoría de los grupos de ocupación es Guayas, esto es sencillo de interpretar, ya que, es una de las provincias más grandes del país, además de ser portuaria, lo que provoca un flujo constante de personas. Por otro lado, la provincia con menor grupo de ocupación en general es Galápagos, esto puede ser debido a la cantidad de espacio habitable y a sus políticas de ingreso.
 Para conocer mejor el estado del país se indago sobre el promedio de <b>ingreso laboral según la provincia</b>, con el motivo de poder hacer una comparativa el resultado anterior. </p>
 
-https://github.com/BrandonVS/proyecto-b2-PA/blob/master/ImagenesWiki/reporte/consulta6.png
+![](https://github.com/BrandonVS/proyecto-b2-PA/blob/master/ImagenesWiki/reporte/consulta6.png)
 
 <p div align="justify">
 A primera vista esta visualización es correcta, pero tiene un defecto y estos son los outliers, el cual es un termine ingles que hace referencia a números muy grandes o pequeños en comparación al resto que provoca que una alteración cuando se necesita obtener un promedio. Para obtener un resultado más fiable se suprimió dichos números </p>
