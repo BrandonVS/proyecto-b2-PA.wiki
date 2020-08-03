@@ -27,7 +27,9 @@ A través de esta visualización podemos reconocer los siguientes puntos: 1) Los
 
 Las Gráficas mostradas solo reflejan la cantidad de personas que pertenecían a un grupo ocupación y por lo tanto tiene un empleo, pero ¿Qué sucede con el resto?, para poder responder esta incógnita se genero el siguiente cuadro</p>
 
-![](https://github.com/BrandonVS/proyecto-b2-PA/blob/master/ImagenesWiki/reporte/consulta3.PNG)
+<div align="center">
+<img src = "https://github.com/BrandonVS/proyecto-b2-PA/blob/master/ImagenesWiki/reporte/consulta3.PNG">
+</div>
 
 <p div align="justify">
 La gráfica muestra que, de los 622776 registros una media de 5000 se encuentra sin un grupo de ocupación y supuestamente esto debería simbolizar que no generan un ingreso económico, pero al revisar la información se localizó la siguiente irregularidad</p>
@@ -113,7 +115,7 @@ Estos resultados generan un panorama poco alentador, por lo que se decidió calc
 ![](https://github.com/BrandonVS/proyecto-b2-PA/blob/master/ImagenesWiki/reporte/consulta102.PNG)
 ![](https://github.com/BrandonVS/proyecto-b2-PA/blob/master/ImagenesWiki/reporte/consulta103.PNG)
 ![](https://github.com/BrandonVS/proyecto-b2-PA/blob/master/ImagenesWiki/reporte/consulta104.PNG)
-
+![](https://github.com/BrandonVS/proyecto-b2-PA/blob/master/ImagenesWiki/reporte/consulta105.PNG)
 
 <p div align="justify">
 Los resultados se pueden resumir en que casi el 40% de la población tiene un ingreso laboral superior o igual a básico, siendo el año más alto 2015 y el más bajo 2016. Así mismo, el otro 40% no recibe dicho monto como ingreso laboral. Esta es una perspectiva más alentadora, pero que refleja que menos del 50% de las personas ingresadas en el dataframe son remunerados según el valor mínimo puesto por el estado </p>
