@@ -18,4 +18,6 @@
 
 [The seven v's of Big Data](http://www.asee.org/documents/zones/zone1/2014/Professional/PDFs/113.pdf)
 
+[Big data y NoSQL](https://www.brainsins.com/es/blog/principales-tecnologias-big-data-nosql/107943)
+
 Khan, M. A. U. D., Uddin, M. F., & Gupta, N. (2014). Seven V’s of Big Data understanding Big Data to extract value. Proceedings of the 2014 Zone 1 Conference of the American Society for Engineering Education - “Engineering Education: Industry Involvement and Interdisciplinary Trends”, ASEE Zone 1 2014. https://doi.org/10.1109/ASEEZone1.2014.6820689
