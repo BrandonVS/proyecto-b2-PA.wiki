@@ -1,6 +1,6 @@
 <div align="center">
 
-# EDA Análisis Exploratorio de Datos
+# EDA, Análisis Exploratorio de Datos
 </div>
 A lo largo de este proyecto se obtuvieron grandes cantidades de datos, representados por graficas de datos, para poder tener una idea clara de los resultados obtenidos fue necesario hacer una analisis de los mismos, o un EDA (por sus siglas en ingles Exploratory Data Analisis), ahora, qué es un EDA.
 
