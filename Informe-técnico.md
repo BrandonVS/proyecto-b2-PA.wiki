@@ -162,7 +162,6 @@ Una vez terminada la depuracion de datos, el siguiente paso a seguir fue el de r
 dataD.select("ingreso_laboral", "edad").summary().show()
 ```
 ### Metodos:
-* Select: Como no todas las columnas son de tipo numerico, se seleccionaron las mas importantes o interesantes para revisar sus datos, estas fueron "ingreso_laboral" la cual contiene los datos de los ingresos de cada persona y "edad" la cual contiene las edades de las mismas.
 * Summary: Este es un metodo nativo de spark, el cual puede mostrar el conteo de datos existentes en cada columna, la media de datos, la desviacion media, el menor dato existente, el mayor dato existente y los datos que conforman el 25, 50 y 75 porciento de los datos.
 * Show: Con este metodo se pueden visualizar los datos, ya que de otra forma solamente se muestra la estructura de los datos que se imprimieron y no la impresion.
 ## Outliers:
@@ -172,8 +171,138 @@ dataD.select("ingreso_laboral").groupBy("ingreso_laboral").count.sort($"ingreso_
 dataD.select("edad").groupBy("edad").count.sort($"edad".desc).show(5)
 ```
 ### Metodos:
-* Select: En primer lugar se seleccionan las columnas que se van a investigar con este metodo.
 * GroupBy: Con el metodo `.groupBy()` se agrupan todos los valores iguales que se encuentren.
-* Count: El metodo `.count()` funciona para contar cuantos datos existen, si se usa en conjunto con el metodo anterior, se cuentan cuantos datos iguales existen.
 * Sort: Para una mejor visualizacion de datos se puede utilizar el metodo `.sort()` el cual ordena los datos segun una condicion. En este caso se le pide que se los ordene segun la columna con la que se esta trabajando, en conjunto del metodo `.desc` para que esten ordenados de forma descendiente.
-* Show: Por ultimo se utiliza este metodo para poder visualizar estos datos.
+
+## Eliminar outliers:
+Para eliminar los outliers, se debe en primer lugar obtener la desviacion estandar, para esto se utiliza el siguiente codigo:
+En primer lugar se debe almacenar cada columna (en este caso ingreso_laboral y edad) en un dato.
+
+```scala
+val dfIngresoLaboral = dataD.where($"ingreso_laboral".isNotNull)
+val dataAge = dataD.select("edad")
+```
+El segundo paso fue obtener la media y la desviacion estandar, para esto se utilizo el siguiente codigo:
+Para ingreso_laboral:
+
+```scala
+val avg = dfIngresoLaboral.select(mean("ingreso_laboral")).first()(0).asInstanceOf[Double]
+val stvDesv = dfIngresoLaboral.select(stddev("ingreso_laboral")).first()(0).asInstanceOf[Double]
+```
+Para edad:
+
+```scala
+val avgAge = dataAge.select(mean("edad")).first()(0).asInstanceOf[Double]
+val stddevAge = dataAge.select(stddev("edad")).first()(0).asInstanceOf[Double]
+```
+Una vez obtenida la media y la desviacion estandar ya se pueden establecer los limites, es decir, el dato mayor y menor segun el cual se van a filtrar los datos.
+Para ingreso_laboral:
+
+```scala
+val inferior = avg -3* stvDesv
+val superior = avg +3* stvDesv 
+```
+Para edad:
+
+```scala
+val lowerLimit = avgAge -3* stddevAge 
+val higherLimit = avgAge +3* stddevAge 
+```
+Por ultimo, ahora que se tienen los limites, se utiliza el siguiente codigo para filtrar los datos y obtener una media mas real o correcta:
+Para ingreso_laboral:
+
+```scala
+val ingresoLaboralSinOutliers = dfIngresoLaboral.where($"ingreso_laboral">inferior && $"ingreso_laboral" < superior)
+ingresoLaboralSinOutliers.select($"ingreso_laboral").summary().show()
+val avgCorrecto = ingresoLaboralSinOutliers.select($"ingreso_laboral").summary("mean")
+avgCorrecto.show
+```
+Para edad:
+
+```scala
+val dataAgesOutLimits = dataAge.where($"edad"> lowerLimit && $"edad"< higherLimit)
+dataAgesOutLimits.select($"edad").summary().show()
+```
+### Metodos:
+* Where: Este metodo sirve para filtrar los datos segun una condicion, como por ejemplo, si se utiliza el metodo `.isNotNull` se pueden obtener solamente los datos que no sean nulos.
+* Mean: Con este metodo se puede obtener la media de la columna especificada.
+* First: El metodo `.first()()` se utiliza para obtener el primer elemento del dataset.
+* AsInstanceOf: `asInstanceOf[]` se puede utilizar para establecer el tipo de dato que se contendra, en este caso `Double`.
+
+## Agrupación de la información en función de las categorias existentes y la cantidad de personas pertenecientes a esta:
+La primera consulta que se realizo fue para obtener el numero de personas que existe en cada categoria de trabajo.
+
+```scala
+display(dataD
+.filter("grupo_ocupacion is not null")
+.groupBy("grupo_ocupacion")
+.agg(count("grupo_ocupacion").alias("Numero"))
+.withColumn("aux", col("Numero")*100 /  dataD.count())
+.withColumn("Porcentaje",round($"aux",2))
+.drop("aux")
+.sort($"Numero".desc))
+```
+En primer lugar se utilizo el metodo `.filter()` para eliminar todos los datos nulos de la columna "grupo_ocupacion" (la cual contiene los datos que se van a agrupar). En segundo lugar se utiliza el metodo `.groupBy()` para agrupar cada una de las categorias encontradas por lo que el siguiente paso fue contar en numero de datos encontrados en por cada agrupacion con el metodo `.count()`, se puso este metodo dentro del metodo `.agg` para poder aplicarle `.alias()` al anterior, esto para cambiarle de nombre a la columna que iba a aparecer proximamente.
+La consulta podria darse por terminada en este punto pero para tener un mejor entendimiento de los datos obtenidos no solamente necesitamos obtener el conteo de personas, sino que se necesita obtener el porcentaje de las mismas, por lo que se utiliza el metodo `.withColumn()` para agregar una nueva columna, se realiza el calculo necesario para obtener el porcentaje dentro de este metodo, pero se declara esta nueva columna como una auxiliar debido a que se obtienen demasiados decimales. Derivado a este problema se usa nuevamente `.withColumn()` para pasar los datos de la columna anterior a una nueva y limitar el numero de decimales, en este caso a dos. Por ultimo, se utiliza `.drop()` para eliminar la tabla auxiliar y se ordenan los resultados desendentemente segun el porcentaje.
+Se puede notar que a todo este procedimiento se le esta aplicando el metodo `display()`, gracias a este metodo se puede visualizar la consulta en una grafica de datos.
+### Metodos:
+* Display: Con este metodo se puede ver una tabla o el resultado de una consulta como una grafica de datos.
+* Agg: Con el metodo `.agg()` se le puede agregar o aplicar una funcion o metodo a otra, por ejemplo, en el codigo utilizado para la consulta uno se utiliza `.agg()` para poder aplicar el metodo `.alias()` a el metodo `.count()`.
+* WitColumn: Este metodo sirve para agregar o editar una columna a una tabla, se puede agregar una columna de otra tabla, cambiar el tipo de dato de una existente o agregar una columna segun una condicion establecida. Se utiliza la estructura `.withColumn("nombre_columna", condicion)`.
+
+## Número de personas que conforman cada grupo ocupación, divididas en años:
+La siguiente consulta que se realizo, fue obtener el numero de personas que son parte de cada categoria de grupo_ocupacion, pero esta vez dividida a lo largo de los años, desde 2015 hasta el 2019.
+
+```scala
+display(dataD.groupBy("anio").pivot("grupo_ocupacion").count().orderBy("anio"))
+```
+Para este metodo se utilizo en primer lugar el metodo `.groupBy()` para separar los datos en cada año, en segundo lugar se utilizo `.pivot()` para ahora separar cada categoria en grupo_ocupacion, luego se utiliza `.count()` para contar cada uno de los datos existentes ahora que estan separados como se requiere. Por ultimo, se utiliza `.orderBy()` para ordenar los datos y al igual que en la consulta anterior se utiliza `display()` para visualizar los datos en una grafica de datos.
+
+### Metodos:
+* Pivot: Con este metodo se puede rotar, por asi decirlo, los datos de una columna en varias columnas. En otras palabras este es un metodo para agrupar valores y se utiliza normalmente en conjunto con `.groupBy()` para agrupar los datos de dos formas distintas.
+* OrderBy: Este metodo, al igual que `.sort()` sirve para ordenar los datos mediante una columna o condicion. Si se revisa la documentacion de spark se puede comprobar que el metodo `.orderBy()` es el mismo que `.sort()`.
+```spark
+/**
+   * Returns a new Dataset sorted by the given expressions.
+   * This is an alias of the `sort` function.
+   *
+   * @group typedrel
+   * @since 2.0.0
+   */
+  @scala.annotation.varargs
+  def orderBy(sortCol: String, sortCols: String*): Dataset[T] = sort(sortCol, sortCols : _*)
+```
+
+## Número de personas que dejaron vacias la columna grupo_ocupacion y agrupada en Años:
+La tercera consulta realizada es para obtener el numero y porcentaje de personas que dejaron en blanco la columna "grupo_ocupacion" dividida a lo largo de los años.
+
+```scala
+display(data
+        .filter("grupo_ocupacion is null")
+        .groupBy("anio").count()
+        .withColumn("aux", col("count")*100 / sum("count").over())
+        .withColumn("Porcentaje",round($"aux",2))
+        .drop("aux")
+        .sort($"anio"))
+```
+Para esta consulta primero se filtran los datos utilizando `.filter()`, de esta manera se obtienen todas las personas cuyo grupo_ocupacion es null. Seguido a esto se utiliza `.groupBy()` para agrupar cada una de estas personas por el año y se utiliza `.count()` para contar el numero de datos, ahora, se utiliza `.withColumn()` para agregar una columna en la cual se pueda ver el porcentaje de personas y obtener informacion mas exacta, como en la primera consulta esta va a ser una consulta auxiliar y se utiliza `.withColumn` una vez mas para crear una nueva columna con los datos de la anterior, pero limitando el numero de decimales a dos. Se utiliza `.drop()` para eliminar la columna auxiliar, se utiliza `.sort()`  para ordenar los datos segun el año y se utiliza `display()` para visualizar los datos en una grafica.
+
+## No pertenecen a un grupo y tienen sueldo
+En esta consulta se obtiene el numero de personas que ganan un sueldo y no pertenecen a una categoria en grupo_ocupacion repartida a lo lardo de los años.
+
+```scala
+dataD.filter("grupo_ocupacion is null and ingreso_laboral > 0").groupBy("anio").count.show
+```
+Para esta consulta primero obtuvimos el numero de personas cuyo grupo_ocupacion es nulo y su ingreso_laboral es mayor a cero. Luego, se utilizo `.groupBy()` para agrupar cada uno de estos datos por año, se utiliza `.count()` para contarlos y `.show` para mostrar los datos en una tabla.
+
+## Promedio de sueldo en funcion del grupo u ocupacion:
+Para esta consulta se obtuvo el promedio del sueldo de cada categoria en grupo_ocupacion, se realizo de la siguiente forma:
+
+```scala
+display(data
+        .filter("grupo_ocupacion is not null")
+        .groupBy("grupo_ocupacion")
+        .agg(sum("ingreso_laboral").alias("Ingreso nacional"))
+        .withColumn("Porcentaje", col("Ingreso nacional")*100 /  sum("Ingreso nacional").over()).sort(desc("Porcentaje")))
+```
+A pesar de que en la columna anterior se pudo comprobar que hay personas que ganan un sueldo a pesar de que la columna grupo_ocupacion estaba vacia, se decidio filtrar los datos con `.filter()` y eliminar todas las personas que no pertenecen a una categoria, esto, debido a que no se sabe con serteza si estos son desempleados y simplemente no se sienten parte de ninguna de las otras categorias. Despues de filtrar los datos, se los agrupo con `.groupBy()` segun el grupo_ocupacion, utilizando `agg.()`
