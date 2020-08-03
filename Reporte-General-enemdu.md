@@ -114,5 +114,6 @@ Estos resultados generan un panorama poco alentador, por lo que se decidió calc
 ![](https://github.com/BrandonVS/proyecto-b2-PA/blob/master/ImagenesWiki/reporte/consulta103.PNG)
 ![](https://github.com/BrandonVS/proyecto-b2-PA/blob/master/ImagenesWiki/reporte/consulta104.PNG)
 
+
 <p div align="justify">
 Los resultados se pueden resumir en que casi el 40% de la población tiene un ingreso laboral superior o igual a básico, siendo el año más alto 2015 y el más bajo 2016. Así mismo, el otro 40% no recibe dicho monto como ingreso laboral. Esta es una perspectiva más alentadora, pero que refleja que menos del 50% de las personas ingresadas en el dataframe son remunerados según el valor mínimo puesto por el estado </p>
